@@ -5,3 +5,4 @@ pilot/results_smoke/
 data/longmemeval/
 *.log
 *.tmp
+share/

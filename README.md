@@ -303,4 +303,4 @@ used an earlier length rule (85–105% of the budget, with the lower bound skipp
 short), which let two incremental memories end slightly under the range. Total API spend on the pilot
 was about $3.20.
 
-Project decisions are logged in `DECISIONS.md`. The speaker script for the Nov 18 progress review is in `presentation_script.md`.
+A summary of the results for teammates, in Chinese, is in `TEAM_SUMMARY.md`. Project decisions are logged in `DECISIONS.md`. The speaker script for the Nov 18 progress review is in `presentation_script.md`.
