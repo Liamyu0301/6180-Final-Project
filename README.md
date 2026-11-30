@@ -261,7 +261,7 @@ judge's verdicts.
 
 ## Human check of the judge
 
-One annotator labelled the sheet as CORRECT or WRONG without seeing the judge's verdicts.
+One team member labelled the sheet as CORRECT or WRONG without seeing the judge's verdicts.
 
 | | Judge: correct | Judge: wrong |
 |---|---|---|
