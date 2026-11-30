@@ -1,0 +1,51 @@
+{
+  "labelled": 49,
+  "unlabelled": [
+    [
+      "conv-30",
+      "oneshot_L2_r20",
+      13
+    ]
+  ],
+  "agree": 46,
+  "agreement_pct": 93.9,
+  "wilson_95": [
+    83.5,
+    97.9
+  ],
+  "cohen_kappa": 0.877,
+  "human_judge_counts": {
+    "CORRECT_CORRECT": 21,
+    "CORRECT_WRONG": 3,
+    "WRONG_CORRECT": 0,
+    "WRONG_WRONG": 25
+  },
+  "answers_other_than_UNKNOWN": {
+    "labelled": 31,
+    "agree": 28,
+    "agreement_pct": 90.3
+  },
+  "disagreements": [
+    {
+      "conv": "conv-30",
+      "cond": "incr_L1_r20",
+      "qid": 25,
+      "human": "CORRECT",
+      "judge": "WRONG"
+    },
+    {
+      "conv": "conv-30",
+      "cond": "oneshot_L0_r4",
+      "qid": 67,
+      "human": "CORRECT",
+      "judge": "WRONG"
+    },
+    {
+      "conv": "conv-30",
+      "cond": "oneshot_L2_r20",
+      "qid": 36,
+      "human": "CORRECT",
+      "judge": "WRONG"
+    }
+  ]
+}

@@ -118,6 +118,7 @@ bootstrap interval; all are listed under `comparisons` in `summary.json`):
 | Batch ids and how many replies each returned | batch steps | `main/results/batches.jsonl` |
 | Accuracy table, intervals, paired comparisons, accuracy by question type, error counts, cost | `main/analyze.py` | `main/results/summary.json` |
 | The three figures | `main/analyze.py` | `main/results/accuracy.png`, `drift.png`, `errors.png` |
+| Agreement between the judge and a human annotator | `main/judge_check.py` | `main/results/judge_check.json` |
 
 Rows are keyed by conversation, condition and question id (`conv`, `cond`, `qid`). Condition names:
 `full`, `rag_r{ratio}`, `oneshot_{format}_r{ratio}`, `incr_{format}_r{ratio}` (rewritten every session),
@@ -254,13 +255,36 @@ Setup and deviations from the main experiment (all in `lme/run.py`; nothing in `
 | `poster/` | The poster, first draft (2026-11-24): `poster.html` is the source, `poster.png` a rendering of it. Its numbers are the ones in this README. |
 
 `main/judge_check_conv30.csv` is a sheet of 50 randomly chosen conv-30 answers with the judge's verdict
-left out, for labelling by hand.
+left out, for labelling by hand. `main/judge_check_conv30_labels.csv` holds one annotator's labels for
+it (49 of the 50 rows; one row was left empty), and `python main/judge_check.py` compares them with the
+judge's verdicts.
+
+## Human check of the judge
+
+One team member labelled the sheet as CORRECT or WRONG without seeing the judge's verdicts.
+
+| | Judge: correct | Judge: wrong |
+|---|---|---|
+| Human: correct | 21 | 3 |
+| Human: wrong | 0 | 25 |
+
+- The human and the judge agree on 46 of 49 answers (93.9%, Wilson 95% interval 83.5–97.9; Cohen's
+  kappa 0.88).
+- 18 of the 49 answers are `UNKNOWN`, which is wrong by rule. On the other 31 answers they agree on 28
+  (90.3%).
+- All three disagreements go the same way: the human accepted an answer the judge rejected. Two answers
+  gave part of a multi-part gold answer, and one gave "Late July 2023" for "21 July 2023".
+- In this sample the judge never accepted an answer the human rejected.
+- Scope: one annotator, one conversation (conv-30), main-run answers only. The LongMemEval judge uses
+  different prompts and has no human check.
 
 ## Known limits
 
 - One model family. The main result is on one benchmark; the LongMemEval extension adds 40 questions of
   two other types at one ratio, which is enough to see the direction of the rewriting effect and little else.
-- The LLM judge has not been checked against human labels yet (the sheet above is for that). Where the
+- The LLM judge has been checked against one human annotator on 49 answers from one conversation
+  (46 agree; see "Human check of the judge"). That is a small sample with a single annotator, and it
+  cannot show whether the judge's strictness on partial answers differs between conditions. Where the
   reader gave the same answer text in the pilot and in the main run (79 answers), the judge gave the
   same verdict every time. It can be lenient: one answer that led with a different fact and mentioned
   the gold one second was graded correct. Answers are about the same length in every condition (median
