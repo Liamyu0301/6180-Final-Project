@@ -8,6 +8,8 @@ memory is rewritten.
 - **LongMemEval extension** (`lme/`): 40 questions of two types that LoCoMo does not have (knowledge update,
   preference), at 20x. Run on 2026-11-20.
 - **Pilot** (`pilot/`): one conversation at one ratio, run on 2026-11-17 for the progress review.
+- **Memory frameworks** (`memory_frameworks/`): how two open-source agent-memory frameworks, LangMem and
+  Graphiti, write and recall memory over 29 LongMemEval questions. Run from 2026-12-08, still running.
 
 ## Install
 
@@ -241,6 +243,74 @@ Setup and deviations from the main experiment (all in `lme/run.py`; nothing in `
 - Limits: 20 questions per type, one ratio, one schedule, one sample of each memory; no human check of
   the judge or of the error labels.
 
+## Memory frameworks on LongMemEval: LangMem and Graphiti (2026-12-10)
+
+The experiments above compress memory with our own prompts. This part asks what two open-source
+agent-memory frameworks do with a long chat history when they are used the way their documentation shows,
+with their source code unchanged. Every write step is logged, so each answer can be traced from the
+session that holds the evidence, through the memory store and the retrieval rank, to the answer.
+
+- **LangMem** 0.0.30, background memory manager (`create_memory_store_manager`): one `ainvoke` per session,
+  then `asearch(query=question)` for the top 10. Writer and reader: Qwen3.8-27B on the university cluster.
+- **Graphiti** 0.32.1 with Neo4j 5.26: one episode per session, `build_communities()` after ingestion, the
+  default hybrid search with cross-encoder. Its runs are moving to the DeepSeek API (`deepseek-flash`).
+- Embeddings for both: Qwen3-Embedding-0.6B. 29 LongMemEval questions with their full histories (40 to 53
+  sessions each): single-session user fact 8, multi-session 8, temporal reasoning 8, knowledge update 5;
+  9 are abstention questions.
+
+Reproduce the analysis from the files in this repo (no model calls):
+
+```bash
+cd memory_frameworks && tar xzf results/official-sample.tar.gz -C results && python analysis/official_qwen_trace.py results/official-sample samples/sample.json analysis/generated/out/official_qwen && python analysis/official_qwen_store_stats.py results/official-sample
+```
+
+Deploy a run on the cluster (Slurm). Copy `memory_frameworks/` to `/scratch/$USER/memory-bench/mint-memory-sys/`;
+the environments, models and Neo4j image it expects are listed in `memory_frameworks/README.md`. Then one
+command per framework:
+
+```bash
+# LangMem, Qwen on the cluster: one GPU job per question, an unfinished one resubmitted once
+cd /scratch/$USER/memory-bench/mint-memory-sys && RUN_NAME=official-sample INPUT=samples/sample.json STAGES=langmem sbatch hpc/dispatch.sbatch
+
+# Graphiti, DeepSeek API: store the key once (read when the job runs), then all questions in parallel in one job
+umask 077; read -rsp "DeepSeek key: " k; printf "%s" "$k" > ~/.deepseek_key; unset k
+cd /scratch/$USER/memory-bench/mint-memory-sys && LLM_API_BASE=https://api.deepseek.com RUN_NAME=deepseek-flash-sample INPUT=samples/sample.json PARALLEL=29 sbatch hpc/run_graphiti_api.sbatch
+```
+
+Submitted again, both commands skip finished questions; Graphiti also continues an unfinished question from its last write step. Delete the key
+after the runs with `shred -u ~/.deepseek_key`.
+
+Answers judged by hand by the author with the LongMemEval judge rules (`memory_frameworks/results/judgments.jsonl`):
+
+| Question type | LangMem (Qwen) | Graphiti (Qwen, no communities) |
+|---|---|---|
+| Single-session user fact | 8 / 8 | 2 / 2 |
+| Knowledge update | 5 / 5 (1 hedged) | – |
+| Multi-session aggregation | 5 / 7 (1 hedged) | – |
+| Temporal reasoning | not run yet (0 / 8) | – |
+
+What it shows, and how far it goes (details in `memory_frameworks/REPORT.md`):
+
+1. **Both LangMem misses are lost at retrieval, not at writing.** They are counting questions across
+   sessions (1 day for 3; 9 rides for 10). In both, every fact was written and kept to the end; the one
+   that was missed sat inside a long memory about another topic (a 70,458-character user profile in one
+   case) and was not in the top 10.
+2. **LangMem's memories are few and long.** 960 sessions over 20 questions ended in 776 memories; the
+   median memory in a store is about 3,100 characters and the longest reaches 70,824. On average a
+   session adds 0.8 memories and rewrites 1.6 existing ones.
+3. **The writer judges the user.** 651 of the 776 final memories carry a probability or a reliability
+   note (for example "user's time figures unreliable, p=0.7"). One hedged answer repeats such a note.
+4. **Updates were kept this time.** In the three knowledge-update questions where an earlier run lost, split
+   or garbled a value, old and new values now sit together in one memory. Several settings changed between
+   the runs, so this is not attributed to any one of them.
+5. **Graphiti is slower to write.** On the two questions it finished, writing took 6.18 h and 5.63 h with
+   about 1,800 model requests each, against 2.04 h and 1.99 h for LangMem.
+
+Limits: 20 LangMem and 2 Graphiti questions, one run each, no temporal-reasoning question yet, one judge.
+Two changes to the frameworks' behaviour were needed and are listed in `memory_frameworks/README.md`: more
+output tokens for DeepSeek, whose thinking counts against Graphiti's token limit, and an iteration cap on
+Graphiti's community detection, whose loop has no limit in 0.32.1 and never returned on our graphs.
+
 ## Runs and folders
 
 | Folder | What it is |
@@ -250,6 +320,7 @@ Setup and deviations from the main experiment (all in `lme/run.py`; nothing in `
 | `lme/results/` | The LongMemEval extension. |
 | `lme/results_check1/` | Answers and verdicts from the first reader prompt and the first judge parser, on the evidence-only check. Superseded. |
 | `lme/results_pilot10x/` | The abandoned 10x pilot on three LongMemEval questions. Not results. |
+| `memory_frameworks/` | LangMem and Graphiti on LongMemEval: pipeline, Slurm jobs, results (`results/`) and report (`REPORT.md`). |
 | `pilot/results/` | Pilot, second run (2026-11-17). |
 | `pilot/results_v1/`, `pilot/results_v2_aborted/` | Pilot, first run and an aborted attempt. Superseded. |
 | `poster/` | The poster, first draft (2026-11-24): `poster.html` is the source, `poster.png` a rendering of it. Its numbers are the ones in this README. |
