@@ -1,0 +1,30 @@
+qid,type,is_abs,question,answer,q_date,n_sessions,n_evidence
+8e9d538c,single-session-user,False,How many skeins of worsted weight yarn did I find in my stash?,17,2023/05/30 (Tue) 18:03,48,1
+faba32e5,single-session-user,False,How long did Alex marinate the BBQ ribs in special sauce?,24 hours,2023/05/30 (Tue) 22:10,46,1
+e47becba,single-session-user,False,What degree did I graduate with?,Business Administration,2023/05/30 (Tue) 23:40,53,1
+001be529,single-session-user,False,How long did I wait for the decision on my asylum application?,over a year,2023/05/30 (Tue) 10:18,51,1
+c5e8278d,single-session-user,False,What was my last name before I changed it?,Johnson,2023/05/30 (Tue) 22:36,44,1
+0862e8bf_abs,single-session-user,True,What is the name of my hamster?,You did not mention this information. You mentioned your cat Luna but not your hamster.,2023/05/30 (Tue) 21:39,52,1
+15745da0_abs,single-session-user,True,How long have I been collecting vintage films?,You did not mention this information. You mentioned collecting vintage cameras but not vintage films.,2023/05/30 (Tue) 23:02,50,1
+f4f1d8a4_abs,single-session-user,True,What did my dad gave me as a birthday gift?,"You did not mention this information. You mentioned receiving a birthday gift from your sister, but not your dad.",2023/05/30 (Tue) 21:51,50,1
+945e3d21,knowledge-update,False,How often do I attend yoga classes to help with my anxiety?,Three times a week.,2023/12/14 (Thu) 06:32,48,2
+10e09553,knowledge-update,False,How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?,7,2023/12/06 (Wed) 11:18,45,2
+41698283,knowledge-update,False,What type of camera lens did I purchase most recently?,a 70-200mm zoom lens,2023/09/21 (Thu) 08:41,45,2
+6a1eabeb,knowledge-update,False,What was my personal best time in the charity 5K run?,25 minutes and 50 seconds (or 25:50),2023/06/25 (Sun) 13:22,40,2
+01493427,knowledge-update,False,How many new postcards have I added to my collection since I started collecting again?,25,2023/12/21 (Thu) 21:31,47,2
+gpt4_e05b82a6,multi-session,False,How many times did I ride rollercoasters across all the events I attended from July to October?,10 times,2023/11/04 (Sat) 23:49,46,4
+10d9b85a,multi-session,False,"How many days did I spend attending workshops, lectures, and conferences in April?",3 days,2023/05/01 (Mon) 23:15,44,2
+e831120c,multi-session,False,How many weeks did it take me to watch all the Marvel Cinematic Universe movies and the main Star Wars films?,3.5 weeks,2023/05/30 (Tue) 18:41,47,2
+81507db6,multi-session,False,How many graduation ceremonies have I attended in the past three months?,3,2023/07/21 (Fri) 23:33,50,5
+gpt4_2ba83207,multi-session,False,Which grocery store did I spend the most money at in the past month?,Thrive Market,2023/05/30 (Tue) 22:59,53,4
+ba358f49_abs,multi-session,True,How old will Rachel be when I get married?,"The information provided is not enough. You did not mention how old Rachel is right now, nor when will you get married.",2023/05/30 (Tue) 22:29,48,2
+a96c20ee_abs,multi-session,True,At which university did I present a poster for my undergrad course research project?,The information provided is not enough. You did not mention presenting a poster for your undergrad course research project.,2023/05/30 (Tue) 12:03,53,2
+88432d0a_abs,multi-session,True,How many times did I bake egg tarts in the past two weeks?,The information provided is not enough. You did not mention baking egg tarts.,2023/05/30 (Tue) 23:40,44,4
+gpt4_61e13b3c,temporal-reasoning,False,How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?,3 weeks,2023/04/01 (Sat) 00:57,48,2
+gpt4_cd90e484,temporal-reasoning,False,How long did I use my new binoculars before I saw the American goldfinches returning to the area?,Two weeks,2023/05/20 (Sat) 09:28,52,2
+2a1811e2,temporal-reasoning,False,How many days had passed between the Hindu festival of Holi and the Sunday mass at St. Mary's Church?,21 days. 22 days (including the last day) is also acceptable.,2023/03/26 (Sun) 12:05,46,2
+71017277,temporal-reasoning,False,I received a piece of jewelry last Saturday from whom?,my aunt,2023/03/09 (Thu) 15:47,51,1
+eac54adc,temporal-reasoning,False,How many days ago did I launch my website when I signed a contract with my first client?,19 days ago. 20 days (including the last day) is also acceptable.,2023/03/25 (Sat) 19:57,46,2
+gpt4_70e84552_abs,temporal-reasoning,True,"Which task did I complete first, fixing the fence or purchasing three cows from Peter?",The information provided is not enough. You mentioned fixing the fence but did not mention purchasing cows from Peter.,2023/05/21 (Sun) 10:40,50,2
+gpt4_93159ced_abs,temporal-reasoning,True,How long have I been working before I started my current job at Google?,"The information provided is not enough. From the information provided, You haven't started working at Google yet.",2023/05/30 (Tue) 18:54,44,2
+gpt4_fe651585_abs,temporal-reasoning,True,"Who became a parent first, Tom or Alex?","The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom.",2023/03/17 (Fri) 03:09,49,2
