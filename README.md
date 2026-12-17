@@ -9,7 +9,8 @@ memory is rewritten.
   preference), at 20x. Run on 2026-11-20.
 - **Pilot** (`pilot/`): one conversation at one ratio, run on 2026-11-17 for the progress review.
 - **Memory frameworks** (`memory_frameworks/`): how two open-source agent-memory frameworks, LangMem and
-  Graphiti, write and recall memory over 29 LongMemEval questions. Run from 2026-12-08, still running.
+  Graphiti, write and recall memory over 29 LongMemEval questions. Run from 2026-12-08; this repo
+  holds the results up to the 2026-12-10 cut-off (20 LangMem and 2 Graphiti questions finished).
 
 ## Install
 
@@ -323,7 +324,7 @@ Graphiti's community detection, whose loop has no limit in 0.32.1 and never retu
 | `memory_frameworks/` | LangMem and Graphiti on LongMemEval: pipeline, Slurm jobs, results (`results/`) and report (`REPORT.md`). |
 | `pilot/results/` | Pilot, second run (2026-11-17). |
 | `pilot/results_v1/`, `pilot/results_v2_aborted/` | Pilot, first run and an aborted attempt. Superseded. |
-| `poster/` | The poster, first draft (2026-11-24): `poster.html` is the source, `poster.png` a rendering of it. Its numbers are the ones in this README. |
+| `poster/` | First draft of the poster (2026-11-24, 48 x 36 in): `poster.html` is the source, `poster.png` a rendering of it. Superseded: it was written before the human check of the judge and before the memory-frameworks part. The 36 x 24 in poster presented on 2026-12-16 is not in this repo; its numbers are the ones in this README. |
 
 `main/judge_check_conv30.csv` is a sheet of 50 randomly chosen conv-30 answers with the judge's verdict
 left out, for labelling by hand. `main/judge_check_conv30_labels.csv` holds one annotator's labels for
